@@ -1,0 +1,224 @@
+<mvc:View controllerName="com.ust.purchaseorder.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <Page id="purchaseOrderPage" title="">
+        <content>
+
+            <!-- FILTER BAR -->
+            <VBox id="vboxFilterBar" class="sapUiSmallMarginBottom sapUiSmallMarginBeginEnd">
+
+                <OverflowToolbar id="toolbarSearch" style="Clear">
+                    <Title id="titlePOCount" text="Purchase Orders" level="H2"/>
+                    <ToolbarSpacer id="toolbarSpacer"/>
+                    <SearchField
+                        id="searchFieldPO"
+                        width="300px"
+                        search=".onSearch"
+                        liveChange=".onSearch"
+                        placeholder="Search purchase orders..."/>
+                    <Button
+                        id="btnFilter"
+                        icon="sap-icon://filter"
+                        text="Filters"
+                        press=".onFilterPress"
+                        tooltip="Show Filters"/>
+                    <Button
+                        id="btnSort"
+                        icon="sap-icon://sort"
+                        press=".onSortPress"
+                        tooltip="Sort"/>
+                    <Button
+                        id="btnClearFilters"
+                        icon="sap-icon://clear-filter"
+                        press=".onClearFilters"
+                        tooltip="Clear All Filters"
+                        visible="{= ${filterModel>/hasActiveFilters}}"/>
+                </OverflowToolbar>
+
+                <Panel id="panelFilters" expanded="false" visible="false">
+                    <content>
+                        <OverflowToolbar id="toolbarFilters" style="Clear">
+
+                            <Label id="lblFilterPlant" text="Plant" labelFor="filterPlantFrom"/>
+                            <Input
+                                id="filterPlantFrom"
+                                width="110px"
+                                placeholder="From"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/plantFrom}"
+                                class="sapUiTinyMarginEnd"/>
+                            <Input
+                                id="filterPlantTo"
+                                width="110px"
+                                placeholder="To"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/plantTo}"
+                                class="sapUiSmallMarginEnd"/>
+
+                            <Label id="lblFilterPOrg" text="Porg" labelFor="filterPOrgFrom"/>
+                            <Input
+                                id="filterPOrgFrom"
+                                width="110px"
+                                placeholder="From"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/porgFrom}"
+                                class="sapUiTinyMarginEnd"/>
+                            <Input
+                                id="filterPOrgTo"
+                                width="110px"
+                                placeholder="To"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/porgTo}"
+                                class="sapUiSmallMarginEnd"/>
+
+                            <Label id="lblFilterPGrp" text="Pgrp" labelFor="filterPGrpFrom"/>
+                            <Input
+                                id="filterPGrpFrom"
+                                width="110px"
+                                placeholder="From"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/pgrpFrom}"
+                                class="sapUiTinyMarginEnd"/>
+                            <Input
+                                id="filterPGrpTo"
+                                width="110px"
+                                placeholder="To"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/pgrpTo}"
+                                class="sapUiSmallMarginEnd"/>
+
+                            <Label id="lblFilterMaterial" text="Material" labelFor="filterMaterialFrom"/>
+                            <Input
+                                id="filterMaterialFrom"
+                                width="110px"
+                                placeholder="From"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/materialFrom}"
+                                class="sapUiTinyMarginEnd"/>
+                            <Input
+                                id="filterMaterialTo"
+                                width="110px"
+                                placeholder="To"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/materialTo}"
+                                class="sapUiSmallMarginEnd"/>
+
+                            <Label id="lblFilterVendor" text="Vendor" labelFor="filterVendorFrom"/>
+                            <Input
+                                id="filterVendorFrom"
+                                width="110px"
+                                placeholder="From"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/vendorFrom}"
+                                class="sapUiTinyMarginEnd"/>
+                            <Input
+                                id="filterVendorTo"
+                                width="110px"
+                                placeholder="To"
+                                liveChange=".onFilterChange"
+                                value="{filterModel>/vendorTo}"
+                                class="sapUiSmallMarginEnd"/>
+
+                            <Label id="lblFilterPODate" text="PO Creation Date" labelFor="filterPODateFrom"/>
+                            <DatePicker
+                                id="filterPODateFrom"
+                                width="130px"
+                                placeholder="From"
+                                change=".onFilterChange"
+                                value="{filterModel>/poDateFrom}"
+                                class="sapUiTinyMarginEnd"/>
+                            <DatePicker
+                                id="filterPODateTo"
+                                width="130px"
+                                placeholder="To"
+                                change=".onFilterChange"
+                                value="{filterModel>/poDateTo}"
+                                class="sapUiSmallMarginEnd"/>
+
+                            <ToolbarSpacer id="toolbarFilterSpacer"/>
+                            <Button
+                                id="btnApplyFilters"
+                                text="Apply"
+                                type="Emphasized"
+                                press=".onApplyFilters"/>
+                            <Button
+                                id="btnResetFilters"
+                                text="Reset"
+                                press=".onClearFilters"/>
+
+                        </OverflowToolbar>
+                    </content>
+                </Panel>
+
+            </VBox>
+
+            <!-- HORIZONTAL SCROLL CONTAINER -->
+            <ScrollContainer
+                id="scrollContainerTable"
+                horizontal="true"
+                vertical="false"
+                width="100%">
+
+                <!-- TABLE -->
+                <Table
+                    id="purchaseOrderTable"
+                    items="{/Z_PURCHASE_ORDER}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    noDataText="No Purchase Orders found"
+                    sticky="ColumnHeaders"
+                    fixedLayout="false"
+                    width="2000px"
+                    showSeparators="All"
+                    class="alv-grid">
+                    <columns>
+                        <Column id="colMaterial"        width="100px"><Text id="txtHeaderMaterial"        text="Material"/></Column>
+                        <Column id="colVendor"          width="100px"><Text id="txtHeaderVendor"          text="Vendor"/></Column>
+                        <Column id="colPRNumber"        width="130px"><Text id="txtHeaderPRNumber"        text="PR Number"/></Column>
+                        <Column id="colPRItem"          width="80px" ><Text id="txtHeaderPRItem"          text="PR Item"/></Column>
+                        <Column id="colPONumber"        width="130px"><Text id="txtHeaderPONumber"        text="PO Number"/></Column>
+                        <Column id="colPOItem"          width="80px" ><Text id="txtHeaderPOItem"          text="PO Item"/></Column>
+                        <Column id="colOrderedQty"      width="120px" hAlign="End"><Text id="txtHeaderOrderedQty"      text="Ordered Qty"/></Column>
+                        <Column id="colPOOrderValue"    width="130px" hAlign="End"><Text id="txtHeaderPOOrderValue"    text="PO Order Value"/></Column>
+                        <Column id="colGRNo"            width="120px"><Text id="txtHeaderGRNo"            text="GR No"/></Column>
+                        <Column id="colGRLineItem"      width="110px" hAlign="End"><Text id="txtHeaderGRLineItem"      text="GR Line Item"/></Column>
+                        <Column id="colGRDate"          width="110px"><Text id="txtHeaderGRDate"          text="GR Date"/></Column>
+                        <Column id="colGRQuantity"      width="100px" hAlign="End"><Text id="txtHeaderGRQuantity"      text="GR Qty"/></Column>
+                        <Column id="colInvoiceNo"       width="130px"><Text id="txtHeaderInvoiceNo"       text="Invoice No"/></Column>
+                        <Column id="colInvoiceItem"     width="100px" hAlign="End"><Text id="txtHeaderInvoiceItem"     text="Invoice Item"/></Column>
+                        <Column id="colInvoiceDate"     width="110px"><Text id="txtHeaderInvoiceDate"     text="Invoice Date"/></Column>
+                        <Column id="colInvoiceQuantity" width="110px" hAlign="End"><Text id="txtHeaderInvoiceQuantity" text="Invoice Qty"/></Column>
+                        <Column id="colInvoiceAmt"      width="110px" hAlign="End"><Text id="txtHeaderInvoiceAmt"      text="Invoice Amt"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="poListItem" type="Navigation" press=".onRowPress">
+                            <cells>
+                                <Text id="txtMaterial"        text="{Material}"/>
+                                <Text id="txtVendor"          text="{Vendor}"/>
+                                <Text id="txtPRNumber"        text="{PRNumber}"/>
+                                <Text id="txtPRItem"          text="{PRItem}"/>
+                                <Text id="txtPONumber"        text="{PONumber}"/>
+                                <Text id="txtPOItem"          text="{POItem}"/>
+                                <Text id="txtOrderedQuantity" text="{OrderedQuantity}"/>
+                                <Text id="txtPOOrderValue"    text="{POOrderValue}"/>
+                                <Text id="txtGRNo"            text="{GRNo}"/>
+                                <Text id="txtGRLineItem"      text="{GRLineItem}"/>
+                                <Text id="txtGRDate"          text="{GRDate}"/>
+                                <Text id="txtGRQuantity"      text="{GRQuantity}"/>
+                                <Text id="txtInvoiceNo"       text="{InvoiceNo}"/>
+                                <Text id="txtInvoiceItem"     text="{InvoiceItem}"/>
+                                <Text id="txtInvoiceDate"     text="{InvoiceDate}"/>
+                                <Text id="txtInvoiceQuantity" text="{InvoiceQuantity}"/>
+                                <Text id="txtInvoiceAmt"      text="{InvoiceAmt}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+            </ScrollContainer>
+
+        </content>
+    </Page>
+</mvc:View>

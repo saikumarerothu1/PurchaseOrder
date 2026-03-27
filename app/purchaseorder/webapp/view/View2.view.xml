@@ -1,0 +1,181 @@
+<mvc:View controllerName="com.ust.purchaseorder.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true">
+
+    <Page id="purchaseOrderDetailPage" title="Purchase Order Detail"
+          showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button
+                id="btnPrintPO"
+                text="Print PO"
+                icon="sap-icon://print"
+                press=".onPrintPO"/>
+        </headerContent>
+        <content>
+            <VBox id="vboxPOContainer" class="sapUiMediumMargin">
+
+                <!-- LOGO + COMPANY NAME -->
+                <HBox id="hboxLogoAndCompany" justifyContent="SpaceBetween"
+                      class="sapUiSmallMarginBottom">
+                    <Image id="imgCompanyLogo" src="images/Pro.png" width="120px"/>
+                    <VBox id="vboxCompanyName" justifyContent="Center">
+                        <Title id="txtCompanyName" text="Vision Electronics Pvt Ltd" level="H2"/>
+                    </VBox>
+                </HBox>
+
+                <!-- PURCHASE ORDER TITLE -->
+                <Title id="txtPOTitle" text="PURCHASE ORDER" level="H2"
+                       textAlign="Center" class="sapUiMediumMarginBottom sapUiSmallMarginTop"/>
+
+                <!-- PO HEADER FIELDS -->
+                <l:Grid id="gridPOHeaderFields" defaultSpan="L6 M6 S12"
+                        hSpacing="2" vSpacing="1" class="sapUiSmallMarginBottom">
+
+                    <!-- LEFT COLUMN -->
+                    <VBox id="vboxPOLeftFields">
+                        <HBox id="hboxPONumber" class="sapUiTinyMarginBottom">
+                            <Label id="lblPONumber" text="PO Number:" width="220px" design="Bold"/>
+                            <Text id="valPONumber" text="{PONumber}"/>
+                        </HBox>
+                        <HBox id="hboxSupplierName" class="sapUiTinyMarginBottom">
+                            <Label id="lblSupplierName" text="Supplier Name:" width="220px" design="Bold"/>
+                            <Text id="valSupplierName" text="{SupplierName}"/>
+                        </HBox>
+                        <HBox id="hboxSupplierAddress" class="sapUiTinyMarginBottom">
+                            <Label id="lblSupplierAddress" text="Supplier Address:" width="220px" design="Bold"/>
+                            <Text id="valSupplierAddress" text="{SupplierStreet}, {SupplierCity}, {SupplierCountry}"/>
+                        </HBox>
+                        <HBox id="hboxDeliveryAddress" class="sapUiTinyMarginBottom">
+                            <Label id="lblDeliveryAddress" text="Delivery Address (Plant):" width="220px" design="Bold"/>
+                            <Text id="valDeliveryAddress" text="{DeliveryStreet}, {DeliveryCity}, {DeliveryCountry}"/>
+                        </HBox>
+                        <HBox id="hboxPurchasingOrg" class="sapUiTinyMarginBottom">
+                            <Label id="lblPurchasingOrg" text="Purchasing Org:" width="220px" design="Bold"/>
+                            <Text id="valPurchasingOrg" text="{PurchaseOrg}"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- RIGHT COLUMN -->
+                    <VBox id="vboxPORightFields">
+                        <HBox id="hboxPODate" class="sapUiTinyMarginBottom">
+                            <Label id="lblPODate" text="PO Date:" width="220px" design="Bold"/>
+                            <Text id="valPODate" text="{PODate}"/>
+                        </HBox>
+                        <HBox id="hboxPurchaseGroup" class="sapUiTinyMarginBottom">
+                            <Label id="lblPurchaseGroup" text="Purchase Group:" width="220px" design="Bold"/>
+                            <Text id="valPurchaseGroup" text="{PurchaseGrp}"/>
+                        </HBox>
+                        <HBox id="hboxPaymentTerms" class="sapUiTinyMarginBottom">
+                            <Label id="lblPaymentTerms" text="Payment Terms:" width="220px" design="Bold"/>
+                            <Text id="valPaymentTerms" text="{PaymentTerms}"/>
+                        </HBox>
+                    </VBox>
+
+                </l:Grid>
+
+                <!-- ITEMS TABLE -->
+                <Table id="tblPOItems" inset="false" class="sapUiSmallMarginTop"
+                       items="{/Z_PURCHASE_ORDER}">
+                    <columns>
+                        <Column id="colV2ItemNo" width="10%">
+                            <Text id="lblV2ColItemNo" text="Item No"/>
+                        </Column>
+                        <Column id="colV2MaterialName" width="20%">
+                            <Text id="lblV2ColMaterialName" text="Material"/>
+                        </Column>
+                        <Column id="colV2Quantity" width="12%" hAlign="Center">
+                            <Text id="lblV2ColQuantity" text="Quantity"/>
+                        </Column>
+                        <Column id="colV2Price" width="12%" hAlign="End">
+                            <Text id="lblV2ColPrice" text="Unit Price"/>
+                        </Column>
+                        <Column id="colV2DeliveryDate" width="18%">
+                            <Text id="lblV2ColDeliveryDate" text="Delivery Date"/>
+                        </Column>
+                        <Column id="colV2Amount" width="13%" hAlign="End">
+                            <Text id="lblV2ColAmount" text="Amount"/>
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="rowPOItem">
+                            <cells>
+                                <Text id="txtItemPOItem"         text="{POItem}"/>
+                                <Text id="txtItemMaterial"       text="{Material}"/>
+                                <Text id="txtItemOrderedQty"     text="{OrderedQuantity}"/>
+                                <Text id="txtItemPOOrderValue"
+                                      text="{= %{POOrderValue} > 0 &amp;&amp; %{OrderedQuantity} > 0
+                                             ? (Math.round(%{POOrderValue} / %{OrderedQuantity} * 100) / 100).toFixed(2)
+                                             : '0.00' }"/>
+                                <Text id="txtV2ItemDeliveryDate" text="{DeliveryDate}"/>
+                                <Text id="txtItemInvoiceAmt"
+                                      text="{= %{POOrderValue} ? parseFloat(%{POOrderValue}).toFixed(2) : '0.00' }"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <!-- AMOUNT SUMMARY -->
+                <HBox id="hboxSummaryWrapper" justifyContent="End" class="sapUiSmallMarginTop">
+                    <VBox id="vboxSummary" width="300px">
+                        <HBox id="hboxSummaryAmount" justifyContent="SpaceBetween"
+                              class="sapUiTinyMarginBottom">
+                            <Label id="lblSummaryAmount" text="Amount:"       design="Bold" width="150px"/>
+                            <Text  id="valSummaryAmount" text=""/>
+                        </HBox>
+                        <HBox id="hboxSummaryTax" justifyContent="SpaceBetween"
+                              class="sapUiTinyMarginBottom">
+                            <Label id="lblSummaryTax"    text="Tax%:"         design="Bold" width="150px"/>
+                            <Text  id="valSummaryTax"    text=""/>
+                        </HBox>
+                        <HBox id="hboxSummaryTotal" justifyContent="SpaceBetween"
+                              class="sapUiTinyMarginBottom">
+                            <Label id="lblSummaryTotal"  text="Total Amount:" design="Bold" width="150px"/>
+                            <Text  id="valSummaryTotal"  text=""/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- TERMS AND CONDITIONS -->
+                <Panel id="panelTerms" headerText="TERMS AND CONDITIONS"
+                       class="sapUiLargeMarginTop" expandable="false">
+                    <content>
+                        <VBox id="vboxTerms" class="sapUiSmallMargin">
+                            <Title id="titleDefinitions" text="DEFINITIONS:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtDef1" text="Buyer means the company as specified in the Purchase Order." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Text id="txtDef2" text="Confidential Information means all non-public information shared between the parties." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Text id="txtDef3" text="Delivery Date means the date when the goods are delivered to the Buyer." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Text id="txtDef4" text="Warranty Period means 12 months from the later of delivery or acceptance." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Title id="titleAppTerms" text="APPLICATION OF TERMS:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtAppTerms1" text="Supplier agrees to deliver goods and/or perform services as described in the Purchase Order strictly according to these terms and conditions." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Text id="txtAppTerms2" text="Any different or additional terms in the Supplier's quotation, acknowledgement, or other documents are rejected unless expressly agreed in writing by the Buyer." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Text id="txtAppTerms3" text="The Purchase Order is non-exclusive. The Buyer may procure similar goods/services from other suppliers." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Title id="titleCancellation" text="CANCELLATION OR CHANGE OF PURCHASE ORDERS:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtCancellation" text="The Buyer may cancel or modify any Purchase Order at any time before shipment without any charges or penalties. Any changes will be communicated in writing. The Supplier shall accept equitable adjustments to price or delivery schedule where appropriate." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Title id="titleChanges" text="CHANGES:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtChanges" text="Buyer may request changes to specification, quantity, or delivery schedule. Adjustments in price or timeline must be agreed in writing through a Purchase Order amendment." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Title id="titleCompliance" text="COMPLIANCE:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtCompliance" text="Supplier shall comply with all applicable laws, safety norms, environmental regulations, and ethical standards. Goods and/or services must be genuine and free from third-party claims." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Title id="titleConfidentiality" text="CONFIDENTIALITY:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtConfidentiality" text="All documents, drawings, data, and information shared by the Buyer remain confidential and cannot be disclosed or used for any purpose other than fulfilling the Purchase Order." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Title id="titleNotices" text="NOTICES:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtNotices" text="All notices shall be sent to the addresses or emails specified in the Purchase Order and considered delivered as per the communication rules stated therein." wrapping="true" class="sapUiTinyMarginBottom"/>
+                            <Title id="titleEntireAgreement" text="ENTIRE AGREEMENT:" level="H5"
+                                   class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+                            <Text id="txtEntireAgreement" text="These terms, together with the Purchase Order and attachments, constitute the entire agreement between the parties." wrapping="true" class="sapUiTinyMarginBottom"/>
+                        </VBox>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

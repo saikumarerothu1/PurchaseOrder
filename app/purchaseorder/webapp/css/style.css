@@ -1,0 +1,12 @@
+/* Enter your custom styles here */
+.alv-grid .sapMListTblCell {
+    border-right: 1px solid #e0e0e0 !important;
+}
+.alv-grid .sapMListTblHeaderCell {
+    border-right: 1px solid #b0b0b0 !important;
+    background-color: #f0f4f8 !important;
+    font-weight: bold !important;
+}
+.alv-grid .sapMListTbl {
+    border: 1px solid #b0b0b0 !important;
+}
